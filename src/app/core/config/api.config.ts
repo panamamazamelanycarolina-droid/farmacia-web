@@ -1,0 +1,1 @@
+export const API_URL = 'https://farmacia-api-ap4o.onrender.com/api';

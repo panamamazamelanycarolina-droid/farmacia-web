@@ -1,0 +1,107 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <p class="etiqueta">Módulo administrativo</p>
+      <h1>Gestión de Medicamentos</h1>
+      <p>Registra, actualiza, elimina y controla el stock de los medicamentos.</p>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <div class="formulario-card">
+      <h2>{{ editando ? 'Editar medicamento' : 'Nuevo medicamento' }}</h2>
+
+      <form (ngSubmit)="guardarMedicamento()">
+        <label>Nombre</label>
+        <input
+          type="text"
+          name="nombre"
+          [(ngModel)]="medicamento.nombre"
+          placeholder="Ej: Paracetamol"
+          required
+        >
+
+        <label>Descripción</label>
+        <input
+          type="text"
+          name="descripcion"
+          [(ngModel)]="medicamento.descripcion"
+          placeholder="Ej: Analgésico para dolor y fiebre"
+          required
+        >
+
+        <label>Precio</label>
+        <input
+         type="text"
+         name="precio"
+         [ngModel]="medicamento.precio"
+         (ngModelChange)="medicamento.precio = convertirPrecio($event)"
+         placeholder="Ej: 0.50"
+         required
+>
+         
+        >
+
+        <label>Stock</label>
+        <input
+          type="number"
+          name="stock"
+          [(ngModel)]="medicamento.stock"
+          required
+        >
+
+        <div class="botones">
+          <button type="submit" class="btn-guardar">
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+          </button>
+
+          <button type="button" class="btn-limpiar" (click)="limpiarFormulario()">
+            Limpiar
+          </button>
+        </div>
+      </form>
+
+      <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+    </div>
+
+    <div class="tabla-card">
+      <h2>Listado de medicamentos</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let m of medicamentos">
+            <td>{{ m.id }}</td>
+            <td>{{ m.nombre }}</td>
+            <td>{{ m.descripcion }}</td>
+            <td>${{ m.precio }}</td>
+            <td>{{ m.stock }}</td>
+            <td class="acciones">
+              <button class="btn-editar" (click)="editarMedicamento(m)">
+                Editar
+              </button>
+
+              <button class="btn-eliminar" (click)="eliminarMedicamento(m.id!)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="medicamentos.length === 0" class="vacio">
+        No hay medicamentos registrados.
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,144 @@
+.contenedor {
+  padding: 35px 60px;
+  background: #f7f9fc;
+  min-height: 100vh;
+}
+
+.encabezado {
+  background: linear-gradient(135deg, #0b6b57, #16a085);
+  color: white;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+}
+
+.etiqueta {
+  font-weight: bold;
+  opacity: 0.9;
+}
+
+.encabezado h1 {
+  margin: 5px 0;
+  font-size: 36px;
+}
+
+.contenido {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 25px;
+}
+
+.formulario-card,
+.tabla-card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-weight: bold;
+  color: #12263a;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #d8dee9;
+  border-radius: 10px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #0b6b57;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-guardar {
+  background: #0b6b57;
+  color: white;
+}
+
+.btn-limpiar {
+  background: #e9ecef;
+  color: #12263a;
+}
+
+.btn-editar {
+  background: #3498db;
+  color: white;
+  margin-right: 8px;
+}
+
+.btn-eliminar {
+  background: #e74c3c;
+  color: white;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th {
+  background: #0b6b57;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+tr:hover {
+  background: #f4fbf8;
+}
+
+.mensaje {
+  margin-top: 15px;
+  background: #eef7f4;
+  color: #0b6b57;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.vacio {
+  margin-top: 20px;
+  color: #6c757d;
+}
+
+@media (max-width: 900px) {
+  .contenedor {
+    padding: 25px;
+  }
+
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    font-size: 14px;
+  }
+}

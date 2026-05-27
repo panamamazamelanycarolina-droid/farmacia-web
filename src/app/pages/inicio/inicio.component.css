@@ -1,0 +1,126 @@
+.hero {
+  min-height: 70vh;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 30px;
+  padding: 60px;
+  background: linear-gradient(135deg, #e9fff8, #f7f9fc);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.etiqueta {
+  color: #0b6b57;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 46px;
+  color: #12263a;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.descripcion {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #4f5d75;
+  max-width: 700px;
+}
+
+.acciones {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 13px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: #0b6b57;
+  color: white;
+}
+
+.btn-secondary {
+  background: white;
+  color: #0b6b57;
+  border: 1px solid #0b6b57;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  align-self: center;
+}
+
+.card h2 {
+  color: #12263a;
+}
+
+.grid {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.grid a {
+  background: #eef7f4;
+  color: #0b6b57;
+  padding: 16px;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 35px 60px;
+  background: #f7f9fc;
+}
+
+.resumen-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+}
+
+.resumen-card h3 {
+  color: #0b6b57;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 30px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .resumen {
+    grid-template-columns: 1fr;
+    padding: 25px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
