@@ -32,14 +32,13 @@
 
         <label>Precio</label>
         <input
-         type="text"
-         name="precio"
-         [ngModel]="medicamento.precio"
-         (ngModelChange)="medicamento.precio = convertirPrecio($event)"
-         placeholder="Ej: 0.50"
-         required
->
-         
+          type="number"
+          name="precio"
+          [(ngModel)]="medicamento.precio"
+          step="0.01"
+          min="0"
+          placeholder="Ej: 0.50"
+          required
         >
 
         <label>Stock</label>
@@ -47,6 +46,9 @@
           type="number"
           name="stock"
           [(ngModel)]="medicamento.stock"
+          min="0"
+          step="1"
+          placeholder="Ej: 100"
           required
         >
 
