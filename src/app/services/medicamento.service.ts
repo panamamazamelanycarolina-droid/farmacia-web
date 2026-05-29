@@ -18,6 +18,10 @@ export class MedicamentoService {
     return this.http.get<Medicamento[]>(this.endpoint);
   }
 
+  buscarPorId(id: number): Observable<Medicamento> {
+    return this.http.get<Medicamento>(`${this.endpoint}/${id}`);
+  }
+
   guardar(medicamento: Medicamento): Observable<Medicamento> {
     return this.http.post<Medicamento>(this.endpoint, medicamento);
   }

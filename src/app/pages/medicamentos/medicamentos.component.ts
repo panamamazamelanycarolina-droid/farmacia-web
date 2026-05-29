@@ -23,9 +23,10 @@ export class MedicamentosComponent implements OnInit {
     stock: 0
   };
 
+  medicamentoDetalle: Medicamento | null = null;
+
   editando = false;
   idEditar?: number;
-
   mensaje = '';
 
   constructor(private medicamentoService: MedicamentoService) {}
@@ -46,15 +47,25 @@ export class MedicamentosComponent implements OnInit {
   }
 
   guardarMedicamento(): void {
-    if (this.editando && this.idEditar) {
+    if (!this.medicamento.nombre.trim()) {
+      this.mensaje = 'El nombre es obligatorio';
+      return;
+    }
+
+    if (this.medicamento.precio < 0 || this.medicamento.stock < 0) {
+      this.mensaje = 'Precio y stock no pueden ser negativos';
+      return;
+    }
+
+    if (this.editando && this.idEditar !== undefined) {
       this.medicamentoService.actualizar(this.idEditar, this.medicamento).subscribe({
         next: () => {
           this.mensaje = 'Medicamento actualizado correctamente';
           this.listarMedicamentos();
           this.limpiarFormulario();
         },
-        error: () => {
-          this.mensaje = 'Error al actualizar medicamento';
+        error: (error) => {
+          this.mensaje = error.error?.mensaje || 'Error al actualizar medicamento';
         }
       });
     } else {
@@ -64,11 +75,26 @@ export class MedicamentosComponent implements OnInit {
           this.listarMedicamentos();
           this.limpiarFormulario();
         },
-        error: () => {
-          this.mensaje = 'Error al guardar medicamento';
+        error: (error) => {
+          this.mensaje = error.error?.mensaje || 'Error al guardar medicamento';
         }
       });
     }
+  }
+
+  verDetalle(id: number): void {
+    this.medicamentoService.buscarPorId(id).subscribe({
+      next: (data) => {
+        this.medicamentoDetalle = data;
+      },
+      error: (error) => {
+        this.mensaje = error.error?.mensaje || 'No se pudo consultar el medicamento';
+      }
+    });
+  }
+
+  cerrarDetalle(): void {
+    this.medicamentoDetalle = null;
   }
 
   editarMedicamento(medicamento: Medicamento): void {
@@ -79,13 +105,20 @@ export class MedicamentosComponent implements OnInit {
   }
 
   eliminarMedicamento(id: number): void {
+    const confirmar = confirm('¿Seguro que desea eliminar este medicamento?');
+
+    if (!confirmar) {
+      return;
+    }
+
     this.medicamentoService.eliminar(id).subscribe({
       next: () => {
         this.mensaje = 'Medicamento eliminado correctamente';
         this.listarMedicamentos();
+        this.cerrarDetalle();
       },
-      error: () => {
-        this.mensaje = 'Error al eliminar medicamento';
+      error: (error) => {
+        this.mensaje = error.error?.mensaje || 'Error al eliminar medicamento';
       }
     });
   }

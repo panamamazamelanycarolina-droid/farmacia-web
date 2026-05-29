@@ -1,1 +1,103 @@
-<p>clientes works!</p>
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <p class="etiqueta">Módulo administrativo</p>
+      <h1>Gestión de Clientes</h1>
+      <p>Registra y administra clientes compradores para asociarlos a las ventas.</p>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <div class="formulario-card">
+      <h2>{{ editando ? 'Editar cliente' : 'Nuevo cliente' }}</h2>
+
+      <form (ngSubmit)="guardarCliente()">
+        <label>Nombre</label>
+        <input
+          type="text"
+          name="nombre"
+          [(ngModel)]="cliente.nombre"
+          placeholder="Ej: Ana López"
+          required
+        >
+
+        <label>Cédula</label>
+        <input
+          type="text"
+          name="cedula"
+          [(ngModel)]="cliente.cedula"
+          placeholder="Ej: 0102030405"
+          required
+        >
+
+        <label>Teléfono</label>
+        <input
+          type="text"
+          name="telefono"
+          [(ngModel)]="cliente.telefono"
+          placeholder="Ej: 0999999999"
+        >
+
+        <label>Correo</label>
+        <input
+          type="email"
+          name="correo"
+          [(ngModel)]="cliente.correo"
+          placeholder="Ej: ana@gmail.com"
+        >
+
+        <div class="botones">
+          <button type="submit" class="btn-guardar">
+            {{ editando ? 'Actualizar' : 'Guardar' }}
+          </button>
+
+          <button type="button" class="btn-limpiar" (click)="limpiarFormulario()">
+            Limpiar
+          </button>
+        </div>
+      </form>
+
+      <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+    </div>
+
+    <div class="tabla-card">
+      <h2>Listado de clientes</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Cédula</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of clientes">
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.cedula }}</td>
+            <td>{{ c.telefono }}</td>
+            <td>{{ c.correo }}</td>
+            <td class="acciones">
+              <button class="btn-editar" (click)="editarCliente(c)">
+                Editar
+              </button>
+
+              <button class="btn-eliminar" (click)="eliminarCliente(c.id!)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="clientes.length === 0" class="vacio">
+        No hay clientes registrados.
+      </p>
+    </div>
+  </div>
+</section>

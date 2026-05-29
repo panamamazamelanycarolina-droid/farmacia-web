@@ -18,11 +18,17 @@ export class VentaService {
     return this.http.get<Venta[]>(this.endpoint);
   }
 
+  buscarPorId(id: number): Observable<Venta> {
+    return this.http.get<Venta>(`${this.endpoint}/${id}`);
+  }
+
   guardar(venta: Venta): Observable<Venta> {
     return this.http.post<Venta>(this.endpoint, venta);
   }
 
-  eliminar(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.endpoint}/${id}`);
+  listarPorMedicamento(medicamentoId: number): Observable<Venta[]> {
+    return this.http.get<Venta[]>(
+      `${this.endpoint}/medicamento/${medicamentoId}`
+    );
   }
 }

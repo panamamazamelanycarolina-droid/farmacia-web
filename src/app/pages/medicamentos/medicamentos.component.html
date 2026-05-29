@@ -3,7 +3,7 @@
     <div>
       <p class="etiqueta">Módulo administrativo</p>
       <h1>Gestión de Medicamentos</h1>
-      <p>Registra, actualiza, elimina y controla el stock de los medicamentos.</p>
+      <p>Registra, consulta, actualiza, elimina y controla el stock de los medicamentos.</p>
     </div>
   </div>
 
@@ -89,6 +89,10 @@
             <td>${{ m.precio }}</td>
             <td>{{ m.stock }}</td>
             <td class="acciones">
+              <button class="btn-detalle" (click)="verDetalle(m.id!)">
+                Ver
+              </button>
+
               <button class="btn-editar" (click)="editarMedicamento(m)">
                 Editar
               </button>
@@ -104,6 +108,21 @@
       <p *ngIf="medicamentos.length === 0" class="vacio">
         No hay medicamentos registrados.
       </p>
+    </div>
+  </div>
+
+  <div class="detalle-card" *ngIf="medicamentoDetalle">
+    <div class="detalle-header">
+      <h2>Detalle del medicamento</h2>
+      <button type="button" class="btn-cerrar" (click)="cerrarDetalle()">X</button>
+    </div>
+
+    <div class="detalle-grid">
+      <p><strong>ID:</strong> {{ medicamentoDetalle.id }}</p>
+      <p><strong>Nombre:</strong> {{ medicamentoDetalle.nombre }}</p>
+      <p><strong>Descripción:</strong> {{ medicamentoDetalle.descripcion }}</p>
+      <p><strong>Precio:</strong> ${{ medicamentoDetalle.precio }}</p>
+      <p><strong>Stock:</strong> {{ medicamentoDetalle.stock }}</p>
     </div>
   </div>
 </section>

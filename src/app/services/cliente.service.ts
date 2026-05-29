@@ -18,6 +18,10 @@ export class ClienteService {
     return this.http.get<Cliente[]>(this.endpoint);
   }
 
+  buscarPorId(id: number): Observable<Cliente> {
+    return this.http.get<Cliente>(`${this.endpoint}/${id}`);
+  }
+
   guardar(cliente: Cliente): Observable<Cliente> {
     return this.http.post<Cliente>(this.endpoint, cliente);
   }

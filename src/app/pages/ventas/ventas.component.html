@@ -1,1 +1,115 @@
-<p>ventas works!</p>
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <p class="etiqueta">Módulo de ventas</p>
+      <h1>Registro de Ventas</h1>
+      <p>Registra compras de clientes, calcula totales y controla el stock disponible.</p>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <div class="formulario-card">
+      <h2>Nueva venta</h2>
+
+      <form (ngSubmit)="registrarVenta()">
+        <label>Cliente comprador</label>
+        <select
+          name="clienteId"
+          [(ngModel)]="clienteId"
+          required
+        >
+          <option [ngValue]="null">Seleccione un cliente</option>
+          <option *ngFor="let cliente of clientes" [ngValue]="cliente.id">
+            {{ cliente.nombre }} - {{ cliente.cedula }}
+          </option>
+        </select>
+
+        <label>Medicamento</label>
+        <select
+          name="medicamentoId"
+          [(ngModel)]="medicamentoId"
+          required
+        >
+          <option [ngValue]="null">Seleccione un medicamento</option>
+          <option *ngFor="let medicamento of medicamentos" [ngValue]="medicamento.id">
+            {{ medicamento.nombre }} | Stock: {{ medicamento.stock }} | ${{ medicamento.precio }}
+          </option>
+        </select>
+
+        <label>Cantidad</label>
+        <input
+          type="number"
+          name="cantidad"
+          [(ngModel)]="cantidad"
+          min="1"
+          step="1"
+          required
+        >
+
+        <div class="botones">
+          <button type="submit" class="btn-guardar">
+            Registrar venta
+          </button>
+
+          <button type="button" class="btn-limpiar" (click)="limpiarFormulario()">
+            Limpiar
+          </button>
+        </div>
+      </form>
+
+      <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+    </div>
+
+    <div class="tabla-card">
+      <div class="tabla-titulo">
+        <h2>Ventas registradas</h2>
+
+        <div class="filtro">
+          <label>Filtrar por medicamento</label>
+          <select
+            name="filtroMedicamento"
+            [(ngModel)]="filtroMedicamentoId"
+            (change)="filtrarPorMedicamento()"
+          >
+            <option [ngValue]="null">Todos</option>
+            <option *ngFor="let medicamento of medicamentos" [ngValue]="medicamento.id">
+              {{ medicamento.nombre }}
+            </option>
+          </select>
+
+          <button type="button" class="btn-todos" (click)="mostrarTodas()">
+            Mostrar todas
+          </button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Medicamento</th>
+            <th>Cantidad</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let venta of ventas">
+            <td>{{ venta.id }}</td>
+            <td>{{ venta.fecha }}</td>
+            <td>{{ venta.cliente.nombre }}</td>
+            <td>{{ venta.medicamento.nombre }}</td>
+            <td>{{ venta.cantidad }}</td>
+            <td>${{ venta.total }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="vacio" *ngIf="ventas.length === 0">
+        No existen ventas registradas para mostrar.
+      </p>
+    </div>
+  </div>
+</section>
